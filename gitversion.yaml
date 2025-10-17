@@ -1,0 +1,36 @@
+# https://gitversion.net/docs/reference/configuration
+# manually verify with `gitversion (/showconfig)`
+# IMPORTANT: on initial onboarding comment out everything but workflow after first run you can put it back
+workflow: GitHubFlow/v1
+major-version-bump-message: '(BREAKING CHANGE|^[a-z]+(\([^)]+\))?!: )'
+minor-version-bump-message: '^feat(\([^)]+\))?: '
+patch-version-bump-message: '^(fix|perf|refactor|revert)(\([^)]+\))?: '
+no-bump-message: '^(chore|docs|style|test|ci)(\([^)]+\))?: '
+commit-message-incrementing: MergeMessageOnly
+
+strategies:
+  - MergeMessage
+  - TaggedCommit
+  - TrackReleaseBranches
+  - VersionInBranchName
+branches:
+  main:
+    regex: ^master$|^main$
+    increment: Patch
+    prevent-increment:
+      of-merged-branch: true
+    track-merge-target: false
+    track-merge-message: true
+    is-main-branch: true
+    mode: ContinuousDeployment
+  release:
+    regex: ^release/(?<BranchName>[0-9]+\.[0-9]+\.[0-9]+)$
+    label: ''
+    increment: None
+    prevent-increment:
+      when-current-commit-tagged: true
+      of-merged-branch: true
+    is-release-branch: true
+    mode: ContinuousDeployment
+    source-branches:
+      - main
