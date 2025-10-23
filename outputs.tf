@@ -22,3 +22,8 @@ output "tags" {
   value       = azurerm_resource_group.resource_group.tags
   description = "The tags of the Resource Group."
 }
+
+output "environment" {
+  value       = var.environment
+  description = "The environment of the Resource Group."
+}
