@@ -1,5 +1,8 @@
 # Azure Resource Group Terraform Module
 
+> This repository is archived. The maintained [vhco-pro Azure resource group module](https://github.com/vhco-pro/terraform-azurerm-resource-group) starts at [v0.1.0](https://github.com/vhco-pro/terraform-azurerm-resource-group/releases/tag/v0.1.0). Existing Git tags and commits remain available here for pinned consumers.
+
+
 This Terraform module creates an Azure Resource Group with standardized naming conventions, tagging, role assignments, and optional management locks.
 
 ## Overview
